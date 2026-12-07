@@ -20,6 +20,7 @@ Webbasierter Checkservice für INTERLIS Datenabgaben
     - [Default-Profil](#default-profil)
     - [Spezifisches erweitertes Profil](#spezifisches-erweitertes-profil)
 - [QGIS-Projekt Konfiguration](#qgis-projekt-konfiguration)
+- [ili2db Schemaimport](#ili2db-schemaimport)
 - [Health Check API](#health-check-api)
 - [Einrichten der Entwicklungsumgebung](#einrichten-der-entwicklungsumgebung)
 - [Neue Version erstellen](#neue-version-erstellen)
@@ -403,6 +404,26 @@ Das QGIS-Projekt, welches für den Kartendienst verwendet wird, muss die folgend
 * Legende muss einen (1) top-Layer enthalten, da das Laden der Legende über einen Layer 0 erfolgt.
 * Das Projekt muss vor der Publizierung auf QGIS Server Konformität geprüft werden: Project > Eigenschaften > QGIS Server > Testkonfiguration > Starten... (Erwartung: "Projekt ist gültig")
 * Räumliche Ausdehnung des Dienstes prüfen!
+
+## ili2db Schemaimport
+
+Die data.gpkg Datei wird mittels folgender Parametrisierung aufgebaut:
+
+```
+java -jar ili2gpkg-5.3.1.jar --schemaimport ^
+  --dbfile data.gpkg ^
+  --modeldir ".\data\repositories;https://models.interlis.ch" ^
+  --models "GWP_Bern_13_1;GWP_Bern_13_2;GWP_Bern_13_3;IliVErrors" ^
+  --defaultSrsCode 2056 ^
+  --smart2Inheritance ^
+  --coalesceCatalogueRef --coalesceMultiSurface --coalesceMultiLine ^
+  --coalesceMultiPoint --coalesceArray --coalesceJson ^
+  --expandMultilingual --expandLocalised ^
+  --nameByTopic ^
+  --createBasketCol --createTidCol ^
+  --sqlEnableNull ^
+  --createNlsTab
+```
 
 ## Health Check API
 
