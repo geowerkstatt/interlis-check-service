@@ -13,6 +13,7 @@ export default defineConfig({
       "no-unneeded-ternary": "error",
       "no-else-return": "error",
       "react/jsx-no-useless-fragment": "error",
+      "unicorn/no-useless-undefined": "error",
     },
     ignorePatterns: ["build/**"],
   },
