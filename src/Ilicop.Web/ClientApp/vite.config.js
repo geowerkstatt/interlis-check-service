@@ -9,6 +9,7 @@ export default defineConfig({
       "vite-plus/prefer-vite-plus-imports": "error",
       "react/no-children-prop": "error",
       "jsx-a11y/no-static-element-interactions": "error",
+      "jsx-a11y/click-events-have-key-events": "error",
     },
     ignorePatterns: ["build/**"],
   },
