@@ -12,6 +12,7 @@ export default defineConfig({
       "jsx-a11y/click-events-have-key-events": "error",
       "no-unneeded-ternary": "error",
       "no-else-return": "error",
+      "react/jsx-no-useless-fragment": "error",
     },
     ignorePatterns: ["build/**"],
   },
