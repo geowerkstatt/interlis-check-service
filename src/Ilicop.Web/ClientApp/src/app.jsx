@@ -80,7 +80,7 @@ export const App = () => {
       <Header clientSettings={clientSettings}></Header>
       <Home
         clientSettings={clientSettings}
-        nutzungsbestimmungenAvailable={nutzungsbestimmungenContent ? true : false}
+        nutzungsbestimmungenAvailable={Boolean(nutzungsbestimmungenContent)}
         showNutzungsbestimmungen={() => openModalContent(nutzungsbestimmungenContent, "markdown")}
         quickStartContent={quickStartContent}
         setShowBannerContent={setShowBannerContent}
