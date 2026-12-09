@@ -5,7 +5,10 @@ export default defineConfig({
   lint: {
     plugins: ["react", "jsx-a11y", "import"],
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
-    rules: { "vite-plus/prefer-vite-plus-imports": "error" },
+    rules: {
+      "vite-plus/prefer-vite-plus-imports": "error",
+      "react/no-children-prop": "error",
+    },
     ignorePatterns: ["build/**"],
   },
   fmt: {
