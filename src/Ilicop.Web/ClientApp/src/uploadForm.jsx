@@ -20,7 +20,7 @@ export const UploadForm = ({
     (e) => {
       setCheckedNutzungsbestimmungen(e.target.checked);
     },
-    [setCheckedNutzungsbestimmungen]
+    [setCheckedNutzungsbestimmungen],
   );
 
   return (

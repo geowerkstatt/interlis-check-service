@@ -50,7 +50,7 @@ export const FileDropzone = ({
       fileToCheckRef.current = acceptedFiles[0];
       setDropZoneError(undefined);
     },
-    [fileToCheckRef, setFileToCheck]
+    [fileToCheckRef, setFileToCheck],
   );
 
   const onDropRejected = useCallback(
@@ -81,7 +81,7 @@ export const FileDropzone = ({
       }
       resetForm();
     },
-    [resetForm, acceptedFileTypes]
+    [resetForm, acceptedFileTypes],
   );
 
   const removeFile = (e) => {

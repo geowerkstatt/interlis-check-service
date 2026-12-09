@@ -201,7 +201,7 @@ input {
   .dropzone-wrapper {
     min-height: 12vh !important;
   }
-  .dropzone{
+  .dropzone {
     font-size: 1rem;
   }
   .carousel {
@@ -214,7 +214,6 @@ input {
   .app-logo {
     max-height: 200px;
   }
-
 }
 
 @media screen and (max-width: 1200px) {
@@ -394,7 +393,6 @@ footer {
   font-size: 1rem;
 }
 
-
 .btn-outline-dark {
   border-color: rgb(18, 74, 79);
   color: rgb(18, 74, 79);
@@ -463,4 +461,3 @@ footer {
     opacity: 1;
   }
 }
-

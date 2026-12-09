@@ -62,7 +62,7 @@ export const Footer = (props) => {
         onClick={() =>
           openModalContent(
             <About clientSettings={clientSettings} licenseInfo={{ ...licenseInfoCustom, ...licenseInfo }} />,
-            "raw"
+            "raw",
           )
         }
       >

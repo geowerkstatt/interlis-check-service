@@ -60,7 +60,7 @@ export const App = () => {
     fetchLocalizedMarkdownFile("banner", i18n.language).then((text) => setBannerContent(text));
     fetchLocalizedTextFile("quickstart", i18n.language).then((text) => setQuickStartContent(text));
     fetchLocalizedMarkdownFile("nutzungsbestimmungen", i18n.language).then((text) =>
-      setNutzungsbestimmungenContent(text)
+      setNutzungsbestimmungenContent(text),
     );
 
     fetch("license.json")

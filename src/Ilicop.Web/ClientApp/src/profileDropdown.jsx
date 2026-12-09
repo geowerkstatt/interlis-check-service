@@ -57,7 +57,7 @@ export const ProfileDropdown = ({ selectedProfile, onProfileChange, disabled = f
     (e) => {
       onProfileChange?.(e.target.value);
     },
-    [onProfileChange]
+    [onProfileChange],
   );
 
   if (
