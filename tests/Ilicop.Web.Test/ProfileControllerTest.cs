@@ -59,6 +59,22 @@ public sealed class ProfileControllerTest
     }
 
     [TestMethod]
+    public async Task GetProfilesOmitsHiddenProfiles()
+    {
+        var visibleProfile = CreateProfile("visible-profile", [("de", "Sichtbar")]);
+        var hiddenProfile = CreateProfile("hidden-profile", [("de", "Versteckt")], isHidden: true);
+
+        profileServiceMock
+            .Setup(s => s.GetProfiles())
+            .ReturnsAsync(new List<Profile> { visibleProfile, hiddenProfile });
+
+        var response = await controller.GetAll() as OkObjectResult;
+
+        Assert.IsInstanceOfType<OkObjectResult>(response);
+        CollectionAssert.AreEqual(new List<Profile> { visibleProfile }, (List<Profile>)response.Value);
+    }
+
+    [TestMethod]
     public async Task GetProfilesEmptyList()
     {
         profileServiceMock

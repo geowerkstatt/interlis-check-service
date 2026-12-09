@@ -358,6 +358,23 @@ msg_fr="La clé utilisateur n'est pas unique (Combinaison d'attributs : IdentDN,
 ...
 ```
 
+#### Versteckte Profile
+
+Ein Profil kann versteckt werden, um es bereits zu deployen und zu testen, bevor es für alle Nutzenden sichtbar ist. Dazu erhält das Dataset zusätzlich die Kategorie `http://codes.ilicop.ch/tags/hidden`:
+
+```xml
+        <categories>
+          <DatasetIdx16.Code_>
+            <value>http://codes.interlis.ch/type/metaconfig</value>
+          </DatasetIdx16.Code_>
+          <DatasetIdx16.Code_>
+            <value>http://codes.ilicop.ch/tags/hidden</value>
+          </DatasetIdx16.Code_>
+        </categories>
+```
+
+Ein verstecktes Profil wird von `GET /api/v1/profile` nicht zurückgegeben und erscheint daher nicht in der Profilauswahl der Benutzeroberfläche. Eine Validierung mit expliziter Angabe der Profil-Id (Upload mit `profile=<Id>`) ist weiterhin möglich. Wird das Default-Profil versteckt, wählt die Benutzeroberfläche das erste sichtbare Profil vor, während Uploads über die REST API ohne Profilangabe weiterhin mit dem Default-Profil validiert werden.
+
 ## Health Check API
 
 Für das Monitoring im produktiven Betrieb steht unter `https://<host>:<port>/health` eine Health Check API zur Verfügung. Anhand der Antwort *Healthy* (HTTP Status Code 200), resp. *Unhealthy* (HTTP Status Code 503) kann der Status der Applikation bspw. mit cURL abgefragt werden.

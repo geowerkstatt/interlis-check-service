@@ -29,11 +29,13 @@ public static class ProfileTestHelper
 
     public static Profile CreateProfile(
         string id,
-        (string Language, string Text)[] titles)
+        (string Language, string Text)[] titles,
+        bool isHidden = false)
     {
         return new Profile
         {
             Id = id,
+            IsHidden = isHidden,
             Titles = titles
                     .Select(t => new Web.Contracts.LocalisedText { Language = t.Language, Text = t.Text })
                     .ToList(),

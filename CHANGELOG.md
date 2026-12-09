@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Profiles can be hidden from the profile selection by adding the category `http://codes.ilicop.ch/tags/hidden` in `ilidata.xml`. Hidden profiles can still be used for validation by specifying their id explicitly.
+
 ### Changed
 
 - Updated to .NET 10.0.

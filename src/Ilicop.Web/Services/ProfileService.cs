@@ -9,6 +9,8 @@ namespace Geowerkstatt.Ilicop.Web.Services;
 /// <inheritdoc cref="IProfileService" />
 public class ProfileService : IProfileService
 {
+    private const string HiddenCategory = "http://codes.ilicop.ch/tags/hidden";
+
     private readonly RepositoryReader repositoryReader;
 
     public ProfileService(RepositoryReader repositoryReader)
@@ -27,6 +29,7 @@ public class ProfileService : IProfileService
             {
                 Id = d.id,
                 Titles = d.title.MultilingualText.LocalisedTexts.Select(t => new LocalisedText { Language = t.Language, Text = t.Text }).ToList(),
+                IsHidden = d.categories?.Any(c => c.value == HiddenCategory) ?? false,
             }).ToList();
     }
 }

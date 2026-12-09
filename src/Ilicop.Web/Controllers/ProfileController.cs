@@ -6,6 +6,7 @@ using Microsoft.Extensions.Logging;
 using Swashbuckle.AspNetCore.Annotations;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace Geowerkstatt.Ilicop.Web.Controllers
@@ -24,11 +25,11 @@ namespace Geowerkstatt.Ilicop.Web.Controllers
         }
 
         /// <summary>
-        /// Gets all profiles.
+        /// Gets all profiles that are not hidden.
         /// </summary>
-        /// <returns>List of profiles.</returns>
+        /// <returns>List of visible profiles.</returns>
         [HttpGet]
-        [SwaggerResponse(StatusCodes.Status200OK, "All existing profiles.", typeof(IEnumerable<Profile>), "application/json")]
+        [SwaggerResponse(StatusCodes.Status200OK, "All profiles that are not hidden.", typeof(IEnumerable<Profile>), "application/json")]
         public async Task<IActionResult> GetAll()
         {
             logger.LogTrace("Getting all profiles.");
@@ -36,7 +37,7 @@ namespace Geowerkstatt.Ilicop.Web.Controllers
             try
             {
                 var profiles = await profileService.GetProfiles();
-                return Ok(profiles);
+                return Ok(profiles.Where(p => !p.IsHidden).ToList());
             }
             catch (Exception ex)
             {
