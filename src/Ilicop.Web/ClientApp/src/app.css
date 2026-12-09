@@ -8,6 +8,16 @@ a {
   color: rgb(18, 74, 79);
 }
 
+/* Native buttons for click targets (keyboard access) without button styling */
+.button-reset {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+}
+
 .app {
   display: flex;
   flex-wrap: wrap;
@@ -91,6 +101,7 @@ header {
   margin: 0;
   padding: 0.3rem;
   display: flex;
+  width: 100%;
 }
 
 .log-entry.expandable {

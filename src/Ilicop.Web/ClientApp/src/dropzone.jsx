@@ -111,9 +111,9 @@ export const FileDropzone = ({
         )}
         {fileToCheck && (
           <div className="dropzone dropzone-text-file">
-            <span onClick={removeFile}>
+            <button type="button" className="button-reset" onClick={removeFile} aria-label={t("common.cancel")}>
               <MdCancel className="dropzone-icon" />
-            </span>
+            </button>
             {fileToCheck.name}
             {validationRunning && (
               <div>
