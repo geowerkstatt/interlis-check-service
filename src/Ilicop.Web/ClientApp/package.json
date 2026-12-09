@@ -20,37 +20,20 @@
     "styled-components": "^5.3.6"
   },
   "scripts": {
-    "dev": "vite",
-    "preview": "vite preview",
-    "build": "vite build",
-    "test": "vitest",
-    "lint": "eslint ./src/"
-  },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "prettier"
-    ],
-    "rules": {
-      "prettier/prettier": "error"
-    },
-    "plugins": [
-      "prettier"
-    ]
+    "dev": "vp dev",
+    "preview": "vp preview",
+    "build": "vp build",
+    "test": "vp test",
+    "lint": "vp check"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.0.3",
-    "eslint": "^8.57.1",
-    "eslint-config-prettier": "^8.6.0",
-    "eslint-config-react-app": "^7.0.1",
-    "eslint-plugin-import": "^2.27.5",
-    "eslint-plugin-jsx-a11y": "^6.7.1",
-    "eslint-plugin-prettier": "^4.2.1",
-    "eslint-plugin-react": "^7.32.2",
     "jsdom": "^25.0.1",
     "license-checker": "^25.0.1",
-    "prettier": "^2.8.8",
-    "vite": "^8.4.2",
-    "vitest": "^4.1.12"
+    "vite-plus": "1.10.0"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
+    "vitest": "5.1.2"
   }
 }

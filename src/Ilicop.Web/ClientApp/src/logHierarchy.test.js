@@ -1,4 +1,4 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "vite-plus/test";
 import { createLogHierarchy } from "./logHierarchy";
 import i18n from "./i18n";
 
