@@ -8,9 +8,8 @@ import { useTranslation } from "react-i18next";
 const getColor = (props) => {
   if (props.isDragActive) {
     return "#124A4F";
-  } else {
-    return "#124A4F99";
   }
+  return "#124A4F99";
 };
 
 const Container = styled.div`

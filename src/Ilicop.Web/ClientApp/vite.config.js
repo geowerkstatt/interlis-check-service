@@ -11,6 +11,7 @@ export default defineConfig({
       "jsx-a11y/no-static-element-interactions": "error",
       "jsx-a11y/click-events-have-key-events": "error",
       "no-unneeded-ternary": "error",
+      "no-else-return": "error",
     },
     ignorePatterns: ["build/**"],
   },
