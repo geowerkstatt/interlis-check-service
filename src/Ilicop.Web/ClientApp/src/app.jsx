@@ -60,7 +60,7 @@ export const App = () => {
     fetchLocalizedMarkdownFile("banner", i18n.language).then((text) => setBannerContent(text));
     fetchLocalizedTextFile("quickstart", i18n.language).then((text) => setQuickStartContent(text));
     fetchLocalizedMarkdownFile("nutzungsbestimmungen", i18n.language).then((text) =>
-      setNutzungsbestimmungenContent(text)
+      setNutzungsbestimmungenContent(text),
     );
 
     fetch("license.json")
@@ -80,7 +80,7 @@ export const App = () => {
       <Header clientSettings={clientSettings}></Header>
       <Home
         clientSettings={clientSettings}
-        nutzungsbestimmungenAvailable={nutzungsbestimmungenContent ? true : false}
+        nutzungsbestimmungenAvailable={Boolean(nutzungsbestimmungenContent)}
         showNutzungsbestimmungen={() => openModalContent(nutzungsbestimmungenContent, "markdown")}
         quickStartContent={quickStartContent}
         setShowBannerContent={setShowBannerContent}

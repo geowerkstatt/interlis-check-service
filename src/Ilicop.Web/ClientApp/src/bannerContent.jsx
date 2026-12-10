@@ -7,7 +7,7 @@ export const BannerContent = (props) => {
 
   return (
     <Alert className="banner" variant="primary">
-      <ReactMarkdown linkTarget="_blank" children={content || ""} />
+      <ReactMarkdown linkTarget="_blank">{content || ""}</ReactMarkdown>
       <span className="close-icon">
         <IoClose onClick={props.onHide} />
       </span>

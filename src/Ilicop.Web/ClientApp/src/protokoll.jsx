@@ -28,7 +28,7 @@ export const Protokoll = (props) => {
       } else {
         setIndicateWaiting(false);
       }
-    }, 500)
+    }, 500),
   );
 
   // Copy to clipboard
@@ -94,14 +94,15 @@ export const Protokoll = (props) => {
                       )}
                       {statusData.xtfLogUrl && (
                         <span className="icon-tooltip">
-                          <div
-                            className={statusClass + " btn-sm download-icon"}
+                          <button
+                            type="button"
+                            className={"button-reset " + statusClass + " download-icon"}
                             onClick={copyToClipboard}
                             onMouseLeave={resetToDefaultText}
                           >
                             <BsLink45Deg />
                             <span className="icon-tooltip-text">{t(copyToClipboardTooltipText)}</span>
-                          </div>
+                          </button>
                         </span>
                       )}
                       {statusData.csvLogUrl && (

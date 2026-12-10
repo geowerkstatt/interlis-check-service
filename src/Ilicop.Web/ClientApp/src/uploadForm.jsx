@@ -20,7 +20,7 @@ export const UploadForm = ({
     (e) => {
       setCheckedNutzungsbestimmungen(e.target.checked);
     },
-    [setCheckedNutzungsbestimmungen]
+    [setCheckedNutzungsbestimmungen],
   );
 
   return (
@@ -40,9 +40,9 @@ export const UploadForm = ({
                     <Form.Check.Label>
                       <Trans i18nKey="uploadForm.acceptTerms">
                         Ich akzeptiere die
-                        <b type="button" onClick={showNutzungsbestimmungen}>
+                        <button type="button" className="button-reset fw-bold" onClick={showNutzungsbestimmungen}>
                           Nutzungsbedingungen
-                        </b>
+                        </button>
                       </Trans>
                     </Form.Check.Label>
                   </Form.Check>

@@ -5,7 +5,12 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-weight: 600;
   letter-spacing: 0.05em;
 }
@@ -20,29 +25,29 @@ code {
 }
 
 @font-face {
-  font-family: 'NeoGeo';
-  src: url('./fonts/NeoGeo-Light.woff2') format('woff2');
+  font-family: "NeoGeo";
+  src: url("./fonts/NeoGeo-Light.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
 }
 
 @font-face {
-  font-family: 'NeoGeo';
-  src: url('./fonts/NeoGeo-LightItalic.woff2') format('woff2');
+  font-family: "NeoGeo";
+  src: url("./fonts/NeoGeo-LightItalic.woff2") format("woff2");
   font-weight: normal;
   font-style: italic;
 }
 
 @font-face {
-  font-family: 'NeoGeo';
-  src: url('./fonts/NeoGeo-SemiBold.woff2') format('woff2');
+  font-family: "NeoGeo";
+  src: url("./fonts/NeoGeo-SemiBold.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
 }
 
 @font-face {
-  font-family: 'NeoGeo';
-  src: url('./fonts/NeoGeo-SemiBoldItalic.woff2') format('woff2');
+  font-family: "NeoGeo";
+  src: url("./fonts/NeoGeo-SemiBoldItalic.woff2") format("woff2");
   font-weight: 600;
   font-style: italic;
 }

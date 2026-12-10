@@ -21,11 +21,16 @@ export const LogDisplayEntry = ({ message, type, values }) => {
 
   return (
     <>
-      <div onClick={() => setShowChildren(!showChildren)} className={"log-entry" + (values ? " expandable" : "")}>
+      <button
+        type="button"
+        onClick={() => setShowChildren(!showChildren)}
+        aria-expanded={values ? showChildren : undefined}
+        className={"button-reset log-entry" + (values ? " expandable" : "")}
+      >
         <span className={"icon chevron" + (showChildren ? " open" : "")}>{values && <BsChevronRight />}</span>
         <span className="icon">{getIcon()}</span>
         <span className="title">{message}</span>
-      </div>
+      </button>
       {values && (
         <Collapse in={showChildren}>
           <div className="log-entry-container">

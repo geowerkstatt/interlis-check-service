@@ -57,7 +57,7 @@ export const ProfileDropdown = ({ selectedProfile, onProfileChange, disabled = f
     (e) => {
       onProfileChange?.(e.target.value);
     },
-    [onProfileChange]
+    [onProfileChange],
   );
 
   if (
@@ -67,20 +67,19 @@ export const ProfileDropdown = ({ selectedProfile, onProfileChange, disabled = f
     !selectedProfile
   ) {
     return null;
-  } else {
-    return (
-      <Form.Group as={Row} className="mb-3">
-        <Form.Label column>{t("common.profile")}</Form.Label>
-        <Col md="10">
-          <Form.Control as="select" value={selectedProfile} onChange={handleChange} disabled={disabled}>
-            {profiles.map((profile) => (
-              <option key={profile.id} value={profile.id}>
-                {getLocalisedProfileTitle(profile, i18n.language)}
-              </option>
-            ))}
-          </Form.Control>
-        </Col>
-      </Form.Group>
-    );
   }
+  return (
+    <Form.Group as={Row} className="mb-3">
+      <Form.Label column>{t("common.profile")}</Form.Label>
+      <Col md="10">
+        <Form.Control as="select" value={selectedProfile} onChange={handleChange} disabled={disabled}>
+          {profiles.map((profile) => (
+            <option key={profile.id} value={profile.id}>
+              {getLocalisedProfileTitle(profile, i18n.language)}
+            </option>
+          ))}
+        </Form.Control>
+      </Col>
+    </Form.Group>
+  );
 };

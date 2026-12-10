@@ -8,5 +8,5 @@ ReactDOM.render(
   <React.StrictMode>
     <AppContext />
   </React.StrictMode>,
-  document.getElementById("root")
+  document.getElementById("root"),
 );
