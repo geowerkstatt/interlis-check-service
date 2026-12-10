@@ -39,7 +39,7 @@ export const FileDropzone = ({
   validationRunning,
   resetForm,
 }) => {
-  const [dropZoneError, setDropZoneError] = useState(undefined);
+  const [dropZoneError, setDropZoneError] = useState();
   const { t } = useTranslation();
 
   const onDropAccepted = useCallback(

@@ -3,17 +3,18 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   lint: {
-    plugins: ["react", "jsx-a11y", "import"],
+    plugins: ["unicorn", "typescript", "oxc", "react", "jsx-a11y", "import"],
+    categories: { correctness: "error" },
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
     rules: {
       "vite-plus/prefer-vite-plus-imports": "error",
-      "react/no-children-prop": "error",
-      "jsx-a11y/no-static-element-interactions": "error",
-      "jsx-a11y/click-events-have-key-events": "error",
       "no-unneeded-ternary": "error",
       "no-else-return": "error",
       "react/jsx-no-useless-fragment": "error",
       "unicorn/no-useless-undefined": "error",
+      // shortcut: known findings, not quick wins, relevant once React Compiler is used
+      "react/purity": "warn",
+      "react/set-state-in-effect": "warn",
     },
     ignorePatterns: ["build/**"],
   },
