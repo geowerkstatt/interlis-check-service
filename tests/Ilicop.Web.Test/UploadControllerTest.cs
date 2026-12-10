@@ -96,6 +96,25 @@ namespace Geowerkstatt.Ilicop.Web.Controllers
         }
 
         [TestMethod]
+        public async Task UploadAsyncWithHiddenProfile()
+        {
+            var httpContext = new DefaultHttpContext();
+            httpContext.Request.ContentLength = 1234;
+            httpContextAccessorMock.Setup(x => x.HttpContext).Returns(httpContext);
+            formFileMock.SetupGet(x => x.FileName).Returns("BIZARRESCAN.xtf");
+            formFileMock.Setup(x => x.CopyToAsync(It.IsAny<Stream>(), It.IsAny<CancellationToken>())).Returns(Task.FromResult(0));
+            validatorServiceMock.Setup(x => x.EnqueueJobAsync(
+                It.Is<Guid>(x => x.Equals(new Guid(jobId))),
+                It.IsAny<Func<CancellationToken, Task>>())).Returns(Task.FromResult(0));
+            profileServiceMock.Setup(x => x.GetProfiles()).ReturnsAsync(new List<Profile> { new Profile { Id = "hidden-profile", IsHidden = true } });
+
+            var response = await controller.UploadAsync(apiVersionMock.Object, formFileMock.Object, "hidden-profile") as CreatedResult;
+
+            Assert.IsInstanceOfType<CreatedResult>(response);
+            Assert.AreEqual(StatusCodes.Status201Created, response.StatusCode);
+        }
+
+        [TestMethod]
         [DataRow(null)]
         [DataRow("")]
         public async Task UploadAsyncWithoutExplicitProfile(string profile)

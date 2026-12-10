@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 
 namespace Geowerkstatt.Ilicop.Web.Contracts
 {
@@ -18,5 +19,11 @@ namespace Geowerkstatt.Ilicop.Web.Contracts
         /// List of the profile's title in different languages.
         /// </summary>
         public List<LocalisedText> Titles { get; init; } = new();
+
+        /// <summary>
+        /// Whether the profile is omitted from the profile list. Hidden profiles can still be used for validation.
+        /// </summary>
+        [JsonIgnore]
+        public bool IsHidden { get; init; }
     }
 }

@@ -84,6 +84,26 @@ public sealed class ProfileServiceTest
     }
 
     [TestMethod]
+    public async Task GetProfilesMarksHiddenProfiles()
+    {
+        var iliData = new List<DatasetMetadata>
+        {
+            CreateDatasetMetadata("visible-profile", [("de", "Sichtbar")], ["http://codes.interlis.ch/type/metaconfig"]),
+            CreateDatasetMetadata("hidden-profile", [("de", "Versteckt")], ["http://codes.interlis.ch/type/metaconfig", "http://codes.ilicop.ch/tags/hidden"]),
+        };
+
+        readerMock.Setup(x => x.ReadIliData()).ReturnsAsync(iliData);
+
+        var actualProfiles = await service.GetProfiles();
+
+        Assert.HasCount(2, actualProfiles);
+        Assert.AreEqual("visible-profile", actualProfiles[0].Id);
+        Assert.IsFalse(actualProfiles[0].IsHidden);
+        Assert.AreEqual("hidden-profile", actualProfiles[1].Id);
+        Assert.IsTrue(actualProfiles[1].IsHidden);
+    }
+
+    [TestMethod]
     public async Task GetProfilesThrowsError()
     {
         readerMock.Setup(x => x.ReadIliData()).ThrowsAsync(new RepositoryReaderException("Could not read ili data"));
