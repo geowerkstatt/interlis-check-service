@@ -10,6 +10,10 @@
 
 - Updated to .NET 10.0.
 
+### Fixed
+
+- Fixed stray list numbers ("1.", "2.") shown in the info carousel on the start page.
+
 ## v5.0.185 - 2025-09-26
 
 ### Changed
