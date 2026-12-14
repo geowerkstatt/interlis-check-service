@@ -151,6 +151,11 @@ header {
   filter: invert(100%);
 }
 
+/* react-bootstrap 1.x renders the indicators as <ol>, Bootstrap 5.3 no longer resets its list style */
+.carousel-indicators {
+  list-style: none;
+}
+
 /************ Dropzone ************/
 
 input {
