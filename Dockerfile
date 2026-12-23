@@ -88,7 +88,6 @@ RUN \
    $ILITOOLS_CACHE_DIR \
    $ILITOOLS_MODEL_REPOSITORY_DIR && \
  chown $APP_UID:$APP_UID \
-   $ILICOP_APP_HOME_DIR \
    $ILICOP_APP_LOG_DIR \
    $ILICOP_UPLOADS_DIR \
    $ILICOP_WEB_ASSETS_DIR \
@@ -109,8 +108,11 @@ VOLUME $ILITOOLS_MODEL_REPOSITORY_DIR
 ENV LANG=C.UTF-8
 ENV LC_ALL=C.UTF-8
 
-COPY --from=build --chown=$APP_UID:$APP_UID /app/publish $ILICOP_APP_HOME_DIR
+COPY --from=build /app/publish $ILICOP_APP_HOME_DIR
 COPY docker-entrypoint.sh /entrypoint.sh
+
+# The entrypoint copies the custom web assets into this folder, also without root.
+RUN chown -R $APP_UID:$APP_UID $ILICOP_APP_HOME_DIR/ClientApp/build
 
 HEALTHCHECK CMD curl --fail http://localhost:8080/health || exit 1
 

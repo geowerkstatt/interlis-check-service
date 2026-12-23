@@ -44,15 +44,17 @@ if [[ $(id -u) -eq 0 ]]; then
 else
   echo "Running as non-root user $(id -u):$(id -g), PUID and PGID have no effect."
 
+  # The start as root gets the same home from sudo -H.
+  export HOME=/home/app
+
   app_uid=$(id -u)
   app_gid=$(id -g)
 fi
 
-# Delete old transfer and log data every minute
+# Delete old transfer and log data every minute, in the background
 if [[ -n $TRANSFER_AND_LOG_DATA_RETENTION ]]; then
-  while true; do
-    find $ILICOP_UPLOADS_DIR -mindepth 1 -maxdepth 1 -type d -not -newermt "$TRANSFER_AND_LOG_DATA_RETENTION ago" -exec rm -r "{}" \; || true
-    sleep 60
+  while sleep 60; do
+    find "$ILICOP_UPLOADS_DIR" -mindepth 1 -maxdepth 1 -type d -not -newermt "$TRANSFER_AND_LOG_DATA_RETENTION ago" -exec rm -r "{}" \; || true
   done &
 fi
 
