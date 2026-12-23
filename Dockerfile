@@ -73,10 +73,10 @@ RUN \
   DEBIAN_FRONTEND=noninteractive && \
   mkdir -p /usr/share/man/man1 /usr/share/man/man2 && \
   apt-get update && \
-  apt-get install -y curl unzip default-jre-headless sudo vim htop cron && \
+  apt-get install -y curl unzip default-jre-headless sudo vim htop && \
   rm -rf /var/lib/apt/lists/*
 
-# Create our folders
+# Create our folders. They belong to the user app, so that a container without root can write to them.
 RUN \
  mkdir -p \
    $ILICOP_APP_HOME_DIR \
@@ -86,7 +86,15 @@ RUN \
    $ILITOOLS_HOME_DIR \
    $ILITOOLS_PLUGINS_DIR \
    $ILITOOLS_CACHE_DIR \
-   $ILITOOLS_MODEL_REPOSITORY_DIR
+   $ILITOOLS_MODEL_REPOSITORY_DIR && \
+ chown $APP_UID:$APP_UID \
+   $ILICOP_APP_HOME_DIR \
+   $ILICOP_APP_LOG_DIR \
+   $ILICOP_UPLOADS_DIR \
+   $ILICOP_WEB_ASSETS_DIR \
+   $ILITOOLS_HOME_DIR \
+   $ILITOOLS_PLUGINS_DIR \
+   $ILITOOLS_CACHE_DIR
 
 # Copy default model repository files
 COPY data/repositories/default $ILITOOLS_MODEL_REPOSITORY_DIR
@@ -101,7 +109,7 @@ VOLUME $ILITOOLS_MODEL_REPOSITORY_DIR
 ENV LANG=C.UTF-8
 ENV LC_ALL=C.UTF-8
 
-COPY --from=build /app/publish $ILICOP_APP_HOME_DIR
+COPY --from=build --chown=$APP_UID:$APP_UID /app/publish $ILICOP_APP_HOME_DIR
 COPY docker-entrypoint.sh /entrypoint.sh
 
 HEALTHCHECK CMD curl --fail http://localhost:8080/health || exit 1

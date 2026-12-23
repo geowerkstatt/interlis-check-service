@@ -18,31 +18,43 @@ export ENABLE_GPKG_VALIDATION=${ENABLE_GPKG_VALIDATION:-false}
   cp -f $ILICOP_WEB_ASSETS_DIR/* $ILICOP_APP_HOME_DIR/ClientApp/build/ && \
   echo "done!"
 
-# Use default user:group if no $PUID and/or $PGID is provided.
-groupmod -o -g ${PGID:-1654} app && \
-  usermod -o -u ${PUID:-1654} app &> /dev/null
+if [[ $(id -u) -eq 0 ]]; then
+  # Use default user:group if no $PUID and/or $PGID is provided.
+  groupmod -o -g ${PGID:-1654} app && \
+    usermod -o -u ${PUID:-1654} app &> /dev/null
 
-# Change owner for our folders
-echo -n "Fix permissions for mounted volumes ..." && \
-  chown -R app:app $ILICOP_APP_HOME_DIR && \
-  chown -R app:app $ILICOP_APP_LOG_DIR && \
-  chown -R app:app $ILICOP_UPLOADS_DIR && \
-  chown -R app:app $ILICOP_WEB_ASSETS_DIR && \
-  chown -R app:app $ILITOOLS_HOME_DIR && \
-  chown -R app:app $ILITOOLS_PLUGINS_DIR && \
-  chown -R app:app $ILITOOLS_CACHE_DIR && \
-  echo "done!"
+  # Change owner for our folders
+  echo -n "Fix permissions for mounted volumes ..." && \
+    chown -R app:app $ILICOP_APP_HOME_DIR && \
+    chown -R app:app $ILICOP_APP_LOG_DIR && \
+    chown -R app:app $ILICOP_UPLOADS_DIR && \
+    chown -R app:app $ILICOP_WEB_ASSETS_DIR && \
+    chown -R app:app $ILITOOLS_HOME_DIR && \
+    chown -R app:app $ILITOOLS_PLUGINS_DIR && \
+    chown -R app:app $ILITOOLS_CACHE_DIR && \
+    echo "done!"
 
-# Export current environment for all users and cron jobs
-echo -n "Configure environment ..." && \
-  env | xargs -I {} echo 'export "{}"' > /etc/profile.d/env.sh && \
-  env >> /etc/environment && echo "done!"
+  # Export current environment for all users
+  echo -n "Configure environment ..." && \
+    env | xargs -I {} echo 'export "{}"' > /etc/profile.d/env.sh && \
+    env >> /etc/environment && echo "done!"
 
-# Setup and run cron jobs
-[[ -n $TRANSFER_AND_LOG_DATA_RETENTION ]] && \
-  echo -n "Setup cron jobs ..." && \
-  echo '* * * * * /usr/bin/find $ILICOP_UPLOADS_DIR -mindepth 1 -maxdepth 1 -type d -not -newermt "$TRANSFER_AND_LOG_DATA_RETENTION ago" -exec rm -r "{}" \; > /proc/1/fd/1 2>/proc/1/fd/2' | crontab - && \
-  cron && echo "done!"
+  app_uid=$(id -u app)
+  app_gid=$(id -g app)
+else
+  echo "Running as non-root user $(id -u):$(id -g), PUID and PGID have no effect."
+
+  app_uid=$(id -u)
+  app_gid=$(id -g)
+fi
+
+# Delete old transfer and log data every minute
+if [[ -n $TRANSFER_AND_LOG_DATA_RETENTION ]]; then
+  while true; do
+    find $ILICOP_UPLOADS_DIR -mindepth 1 -maxdepth 1 -type d -not -newermt "$TRANSFER_AND_LOG_DATA_RETENTION ago" -exec rm -r "{}" \; || true
+    sleep 60
+  done &
+fi
 
 echo "
 --------------------------------------------------------------------------
@@ -51,10 +63,13 @@ delete transfer files:            $([[ $DELETE_TRANSFER_FILES = true ]] && echo 
 transfer and log data retention:  $([[ -n $TRANSFER_AND_LOG_DATA_RETENTION ]] && echo $TRANSFER_AND_LOG_DATA_RETENTION || echo unset)
 http proxy:                       ${PROXY:-no proxy set}
 http proxy exceptions:            $([[ -n $NO_PROXY ]] && echo $NO_PROXY || echo undefined)
-user uid:                         $(id -u app)
-user gid:                         $(id -g app)
+user uid:                         $app_uid
+user gid:                         $app_gid
 timezone:                         $TZ
 --------------------------------------------------------------------------
 "
 
+if [[ $(id -u) -ne 0 ]]; then
+  exec dotnet Ilicop.Web.dll
+fi
 sudo -H --preserve-env --user app dotnet Ilicop.Web.dll

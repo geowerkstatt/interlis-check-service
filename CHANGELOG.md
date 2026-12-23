@@ -5,6 +5,7 @@
 ### Added
 
 - Profiles can be hidden from the profile selection by adding the category `http://codes.ilicop.ch/tags/hidden` in `ilidata.xml`. Hidden profiles can still be used for validation by specifying their id explicitly.
+- The container can run without root, for example with `docker run --user 1654`. `PUID` and `PGID` then have no effect, and user 1654 needs write access to the mounted folders `/logs`, `/uploads`, `/ilitools` and `/cache`.
 
 ### Changed
 
