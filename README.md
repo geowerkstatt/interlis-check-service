@@ -175,6 +175,14 @@ services:
       - 3080:8080
 ```
 
+### Ohne root starten
+
+Der Container startet standardmässig als root, setzt Benutzer und Rechte und führt die Applikation danach als Benutzer `app` aus. Er kann auch ganz ohne root laufen, z.B. mit `docker run --user 1654` oder mit `runAsUser: 1654` in Kubernetes. Dabei gilt:
+
+- Nur der Benutzer 1654 wird unterstützt. `PUID` und `PGID` haben keine Wirkung.
+- Der Benutzer 1654 muss in die gemounteten Ordner `/logs`, `/uploads`, `/ilitools` und `/cache` schreiben können, auch in bereits vorhandene Unterordner. Sonst werden zum Beispiel alte Uploads nicht gelöscht.
+- Der Benutzer 1654 muss die gemounteten Ordner `/web-assets`, `/plugins` und `/repository` lesen können. Ohne Leserecht auf `/web-assets` startet die Applikation trotzdem, aber zum Beispiel ohne die Nutzungsbestimmungen.
+
 ## Individuelle Anpassung
 
 Der INTERLIS Web-Check-Service kann in folgenden Bereichen individuell an eigene Bedürfnisse angepasst werden. Dies erfolgt entweder über das Setzen von Umgebungsvariablen oder über zusätzliche Dateien beim Starten des Docker-Containers. Eine ausführliche Beschreibung befindet sich in der oben aufgeführten [docker-compose.yml](#docker-composeyml) Beispielkonfiguration.
