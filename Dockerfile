@@ -76,7 +76,7 @@ RUN \
   apt-get install -y curl unzip default-jre-headless sudo vim htop && \
   rm -rf /var/lib/apt/lists/*
 
-# Create our folders. They belong to the user app, so that a container without root can write to them.
+# Create our folders. The user app owns those that a container without root must write to.
 RUN \
  mkdir -p \
    $ILICOP_APP_HOME_DIR \
