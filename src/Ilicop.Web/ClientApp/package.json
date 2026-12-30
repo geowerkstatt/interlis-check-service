@@ -30,7 +30,7 @@
     "@vitejs/plugin-react": "^6.0.3",
     "jsdom": "^25.0.1",
     "license-checker": "^25.0.1",
-    "vite-plus": "1.10.0"
+    "vite-plus": "1.12.0"
   },
   "overrides": {
     "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
